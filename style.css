@@ -8,9 +8,12 @@
 .puppy-courier{position:absolute;z-index:3;left:50%;bottom:-.57em;transform:translateX(-50%);font-size:clamp(2.65rem,6vw,4.5rem);line-height:1;filter:drop-shadow(0 5px 9px #170e1c9c)}
 .puppy-paw{position:absolute;z-index:2;bottom:18%;font-size:clamp(1rem,2.7vw,1.8rem);border-radius:50%;padding:3px;background:#fadec2;color:#764929;line-height:1;box-shadow:0 3px 8px #160c1744}
 .left-paw{left:-.56em;transform:rotate(-24deg)}.right-paw{right:-.56em;transform:rotate(24deg)}
-.nap-cat{position:absolute;z-index:3;right:0;bottom:10%;font-size:clamp(1.8rem,4vw,3rem);line-height:1}
-.nap-cat small{position:absolute;right:0;top:-.95em;color:#efb4cb;font:italic .9rem Georgia,serif;white-space:nowrap}
-@media(prefers-reduced-motion:no-preference){.wall.deliver .portrait-delivery{animation:puppy-delivery 1.45s cubic-bezier(.2,.72,.26,1) both}.wall.deliver .nap-cat{animation:cat-appear .55s 1.1s both}}
+.party-pup{position:absolute;z-index:3;right:0;bottom:10%;font-size:clamp(1.8rem,4vw,3rem);line-height:1}
+
+@media(prefers-reduced-motion:no-preference){.wall.deliver .portrait-delivery{animation:puppy-delivery 1.45s cubic-bezier(.2,.72,.26,1) both}.wall.deliver .party-pup{animation:pup-appear .55s 1.1s both}}
 @keyframes puppy-delivery{0%{opacity:0;transform:translate(-84%,22%) rotate(-13deg) scale(.76)}35%{opacity:1;transform:translate(-40%,7%) rotate(-7deg) scale(.86)}58%{transform:translate(-14%,12%) rotate(2deg) scale(.95)}79%{transform:translate(4%,-4%) rotate(-5deg) scale(1.02)}100%{transform:rotate(-3deg)}}
-@keyframes cat-appear{from{opacity:0}to{opacity:1}}
-@media(max-width:720px){.wall .portrait-delivery{top:3%}.nap-cat{bottom:6%}}
+@keyframes pup-appear{from{opacity:0}to{opacity:1}}
+@media(max-width:720px){.wall .portrait-delivery{top:3%}.party-pup{bottom:6%}}
+.party-pup{transform:rotate(8deg)}
+.wish .candle-scene{width:min(320px,90%);height:205px;margin-top:32px}
+.wish .candle,.wish .wick,.wish .flame{z-index:2}.wish .candle{bottom:61px;height:66px;width:20px}.wish .wick{bottom:122px}.wish .flame{bottom:133px}.wish .candle-base{display:none}.cake{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:5rem;line-height:1.12}.cake-puppy{position:absolute;bottom:3px;font-size:3.2rem;line-height:1;filter:drop-shadow(0 5px 10px #140b19a8)}.left-puppy{left:6%;transform:rotate(-10deg)}.right-puppy{right:6%;transform:rotate(10deg)}#puppy-party{font-size:clamp(1.55rem,6vw,2.6rem);margin:10px 0 4px;letter-spacing:.15em}.celebrate #puppy-party{animation:puppy-cheer .7s ease-out both}.celebrate .cake-puppy{animation:puppy-cheer .75s ease-out 2}.celebrate .right-puppy{animation-delay:.13s}.wish #final-wish{max-width:520px;margin:14px auto 0;line-height:1.55}@keyframes puppy-cheer{0%,100%{transform:translateY(0) scale(1)}42%{transform:translateY(-18px) scale(1.12)}}@media(prefers-reduced-motion:reduce){.celebrate #puppy-party,.celebrate .cake-puppy{animation:none}}

@@ -92,6 +92,8 @@ document.querySelector('#to-wish').addEventListener('click', () => {
 const blow = document.querySelector('#blow');
 blow.addEventListener('click', () => {
   document.querySelector('#flame').hidden = true;
-  document.querySelector('#final-wish').textContent = 'I hope it comes true. Happy birthday, with love.';
+  document.querySelector('#puppy-party').hidden = false;
+  document.querySelector('#wish').classList.add('celebrate');
+  document.querySelector('#final-wish').textContent = 'One wish, two very good puppies, and a whole lot of birthday love. Happy birthday! — Lahiru';
   blow.disabled = true;
 });

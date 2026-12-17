@@ -36,6 +36,7 @@ const timer = setInterval(() => {
 const captions = ['Sunlit lawn', 'Roses under the night sky', 'Crimson roses', 'Pastel florals at the temple', 'Rooftop in daylight', 'Seated floral portrait', 'White flowers after dark', 'Blue festival lights', 'University certificate portrait', 'Speaking at the university podium', 'Graduation in cream and gold', 'Scarlet dress on the steps'];
 open.addEventListener('click', () => {
   document.querySelector('#gift').hidden = false;
+  document.querySelector('.wall').classList.add('deliver');
   document.querySelector('#portrait h2').focus({ preventScroll: true });
   document.querySelector('#portrait').scrollIntoView();
 });

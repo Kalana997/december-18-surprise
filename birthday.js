@@ -35,6 +35,13 @@ const timer = setInterval(() => {
 }, 500);
 const captions = ['Sunlit lawn', 'Roses under the night sky', 'Crimson roses', 'Pastel florals at the temple', 'Rooftop in daylight', 'Seated floral portrait', 'White flowers after dark', 'Blue festival lights', 'University certificate portrait', 'Speaking at the university podium', 'Graduation in cream and gold', 'Scarlet dress on the steps'];
 open.addEventListener('click', () => {
+  document.querySelector('#gift').hidden = false;
+  document.querySelector('#portrait h2').focus({ preventScroll: true });
+  document.querySelector('#portrait').scrollIntoView();
+});
+
+const album = document.querySelector('#open-album');
+album.addEventListener('click', () => {
   const photos = document.querySelector('#photos');
   if (!photos.children.length) captions.forEach((alt, i) => {
     const card = document.createElement('figure');
@@ -46,7 +53,13 @@ open.addEventListener('click', () => {
     card.append(img);
     photos.append(card);
   });
-  document.querySelector('#gift').hidden = false;
-  document.querySelector('#letter h2').focus({ preventScroll: true });
-  document.querySelector('#letter').scrollIntoView();
+  const expanded = album.getAttribute('aria-expanded') === 'true';
+  album.setAttribute('aria-expanded', String(!expanded));
+  album.textContent = expanded ? 'Open the photo album ♡' : 'Close the photo album';
+  photos.hidden = expanded;
+  document.querySelector('#to-film').hidden = expanded;
+});
+
+document.querySelector('#to-film').addEventListener('click', () => {
+  document.querySelector('#film').hidden = false;
 });

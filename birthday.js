@@ -50,7 +50,18 @@ album.addEventListener('click', () => {
     img.src = 'photos/' + String(i + 1).padStart(2, '0') + '.jpg';
     img.alt = alt;
     img.loading = 'lazy';
-    card.append(img);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', 'View photo: ' + alt);
+    button.append(img);
+    button.addEventListener('click', () => {
+      const dialog = document.querySelector('#lightbox');
+      const full = dialog.querySelector('img');
+      full.src = img.src;
+      full.alt = alt;
+      dialog.showModal();
+    });
+    card.append(button);
     photos.append(card);
   });
   const expanded = album.getAttribute('aria-expanded') === 'true';
@@ -62,4 +73,24 @@ album.addEventListener('click', () => {
 
 document.querySelector('#to-film').addEventListener('click', () => {
   document.querySelector('#film').hidden = false;
+});
+const unseal = document.querySelector('#unseal');
+unseal.addEventListener('click', () => {
+  const letter = document.querySelector('#letter');
+  letter.hidden = false;
+  unseal.setAttribute('aria-expanded', 'true');
+  unseal.querySelector('.envelope-label').textContent = 'Read your letter';
+  letter.querySelector('h2').focus({ preventScroll: true });
+  letter.scrollIntoView();
+});
+
+document.querySelector('#to-wish').addEventListener('click', () => {
+  document.querySelector('#wish').hidden = false;
+});
+
+const blow = document.querySelector('#blow');
+blow.addEventListener('click', () => {
+  document.querySelector('#flame').hidden = true;
+  document.querySelector('#final-wish').textContent = 'I hope it comes true. Happy birthday, with love.';
+  blow.disabled = true;
 });
